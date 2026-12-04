@@ -12,7 +12,7 @@ Entry for the [Undervisited Radar bounty](https://make.fun/bounty/u-janzen-madse
 logistic forecaster fitted on the kit's 12 practice snapshots, then outputs
 the games with breakout probability above 0.22, best first, at most 10.
 
-Features per game (15): sustained recent level (median of the last 3
+Features per game (15): sustained recent level (median of the last
 non-zero days, so one-day spikes don't count), shrunken log-linear growth
 slope (a 2-day trend is mostly noise, a 14-day trend is real), favorites
 share and session length as staying-power signals, age, gap to 100k visits,
@@ -29,17 +29,17 @@ list, which scores 1 there while any pick scores 0.
 
 | case | kind | score | | case | kind | score |
 | ---- | ---- | ----- |-| ---- | ---- | ----- |
-| ex1 | example | 1.0000 pass | | p07 | viral | 0.6371 pass |
-| p01 | quiet | 0.1312 fail | | p08 | viral | 0.9337 pass |
-| p02 | quiet | 0.2961 fail | | p09 | viral | 0.8630 pass |
+| ex1 | example | 1.0000 pass | | p07 | viral | 0.5649 pass |
+| p01 | quiet | 0.1312 fail | | p08 | viral | 0.9364 pass |
+| p02 | quiet | 0.6131 pass | | p09 | viral | 0.8669 pass |
 | p03 | quiet | 0.7654 pass | | p10 | no-breakout | 1.0000 pass |
 | p04 | normal | 0.4852 pass | | p11 | no-breakout | 1.0000 pass |
-| p05 | normal | 0.5617 pass | | p12 | no-breakout | 1.0000 pass |
-| p06 | normal | 0.5143 pass | | | | |
+| p05 | normal | 0.6399 pass | | p12 | no-breakout | 1.0000 pass |
+| p06 | normal | 0.6284 pass | | | | |
 
-11 of 13 dev examples pass at the 0.4 bar (84 of 100 dev points).
-Leave-one-snapshot-out, the honest estimate for unseen weeks, is 9 of 12
-practice snapshots passing at 0.4 with total score 7.67. Quiet weeks are
+12 of 13 dev examples pass at the 0.4 bar (in-sample total 8.63 of 12).
+Leave-one-snapshot-out, the honest estimate for unseen weeks, is 11 of 12
+practice snapshots passing at 0.4 with total score 8.35. Quiet weeks are
 the hard ones: with only 2-3 breakouts among ~200 eligible games, the
 second breakout is often a 3-day-old launch whose 3-day trend points
 down. Deterministic (byte-identical repeat runs) and fast (~0.05s per
